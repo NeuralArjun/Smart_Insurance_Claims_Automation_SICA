@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: claims
+      POSTGRES_USER: claims
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "claims"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://claims:${POSTGRES_PASSWORD}@db:5432/claims
+      CLAIMS_DEMO_MODE: ${CLAIMS_DEMO_MODE:-0}
+      CLAIMS_DEMO_REMOTE: ${CLAIMS_DEMO_REMOTE:-0}
+      CLAIMS_TOKEN_SECRET: ${CLAIMS_TOKEN_SECRET:-}
+      CLAIMS_STORAGE_KEY: ${CLAIMS_STORAGE_KEY:-}
+      CLAIMS_ADMIN_EMAIL: ${CLAIMS_ADMIN_EMAIL:-}
+      CLAIMS_ADMIN_PASSWORD: ${CLAIMS_ADMIN_PASSWORD:-}
+      CLAIMS_OIDC_ISSUER: ${CLAIMS_OIDC_ISSUER:-}
+      CLAIMS_OIDC_CLIENT_ID: ${CLAIMS_OIDC_CLIENT_ID:-}
+      CLAIMS_OIDC_CLIENT_SECRET: ${CLAIMS_OIDC_CLIENT_SECRET:-}
+      CLAIMS_OIDC_REDIRECT_URI: ${CLAIMS_OIDC_REDIRECT_URI:-}
+    volumes:
+      - data:/data
+    ports:
+      # Local machine only. Put an HTTPS proxy in front before exposing it.
+      - "127.0.0.1:8000:8000"
+
+volumes:
+  db:
+  data:
