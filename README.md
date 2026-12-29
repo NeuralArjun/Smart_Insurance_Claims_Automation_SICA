@@ -1,6 +1,6 @@
 <div align="center">
 
-# Smart_insurance_claims_automation(SICA)
+# Smart_insurance_claims_automation<br>(SICA)
 
 **From a photo of a claim form to an approved claim, with a person in charge of every decision.**
 
