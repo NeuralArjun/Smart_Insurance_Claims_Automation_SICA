@@ -47,8 +47,8 @@ All people, policies and documents shown are invented sample data.
 You need **Python 3.12+** and **Node 22+**.
 
 ```powershell
-git clone https://github.com/NeuralArjun/Smart_Insurance_Claims.git
-cd Smart_Insurance_Claims
+git clone https://github.com/NeuralArjun/Smart_Insurance_Claims_Automation_SICA.git
+cd Smart_Insurance_Claims_Automation_SICA
 python run.py
 ```
 
